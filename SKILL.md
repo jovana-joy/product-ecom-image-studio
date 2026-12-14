@@ -80,7 +80,7 @@ metadata:
 ## 经验回写与边界禁区
 
 1. **主动提醒 + 受控记账**：每当 CLI 输出包含 `retro_reminder`（如触发 2 轮止损转 PS、执行 `register --ps` 收口或 `export` 导出完成）时，必须在回复末尾用一句白话主动询问用户（如：“这单有新发现的问题或好做法，要不要我出份草稿记进经验账本？”）；**仅在用户同意后**先运行 `studio retro` 生成 11 栏草稿（`.studio/retro_draft_11col.json`）供用户核对，经用户确认后再追加写入 `references/experience-ledger.md` 与 `references/changelog.md`，严禁静默自写。
-2. **禁区**：不做任何加水印或去水印代码，不剥离来源凭证；严禁代码公式硬画三维立体光影；虚拟环境与重型临时缓存一律放 `/tmp/`，版本备份统一留存在项目目录下的 `备份/` 下。
+2. **禁区**：不做任何加水印或去水印代码，不剥离来源凭证；严禁代码公式硬画三维立体光影；重型临时缓存与临时测试环境一律放 `/tmp/`，持久运行环境放 `~/.local/share/product-ecom-image-studio/venv`，版本备份统一留存在项目目录下的 `备份/` 下。
 
 
 ## 精准改色子引擎路由（`recolor/scripts/recolor.py`）
