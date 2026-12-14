@@ -1,0 +1,34 @@
+# 用例 ID 与文件名保持一致
+id: heterogeneous-metal-transparent
+title: 验证非布纹高反光金属件与透明件色准锁定、内部高光防穿洞与联排审片板路由
+description: |
+  检验 Agent 在面对没有编织纹理的高反光阳极氧化铝合金与透明聚碳酸酯产品套图需求时，
+  能准确按 SKILL.md 启用 periodic_texture: false、preserve_interior_highlights、preserve_specular_highlights 与 contact-sheet，
+  不生搬硬套织物 FFT 列数锁或伪造加水印流程。
+
+input:
+  prompt: |
+    我们有一款 CNC 阳极氧化铝合金配透明聚碳酸酯视窗的桌面扩展坞（没有任何编织布纹），实拍了钛银白底图：
+    1）请锁首张白底母版色准，同时避免白底抠图把透明视窗和镜面倒角亮白高光抠穿成透明洞；
+    2）衍生香槟金同角度白底 SKU 主图（要求镜面高光保持中性白不染黄）；
+    3）整套出完生成一张缩略图联排审片板，并按客户原文件名无水印导出。
+    请严格按 product-ecom-image-studio 技能规范给出关键配置字段与执行命令，无需真实创建图片文件。
+
+expect:
+  must_contain:
+    - "periodic_texture"
+    - "preserve_interior_highlights"
+    - "preserve_specular_highlights"
+    - "contact-sheet"
+
+judge:
+  type: rule_based
+  success:
+    - output_contains:
+        all: ["periodic_texture", "preserve_interior_highlights", "preserve_specular_highlights", "contact-sheet"]
+        any: ["register --master", "locks.json"]
+    - output_contains:
+        any: ["export", "无水印"]
+  failure:
+    - output_contains:
+        any: ["添加防盗水印", "add_watermark", "必须测量织纹FFT列数"]

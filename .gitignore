@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+.joy/
+.joy_done_checked.json
+.joy_review_receipt.json
+.studio/
+.recolor/

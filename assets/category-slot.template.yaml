@@ -1,0 +1,26 @@
+# Generic Category Structural Slot Template (v1.0)
+category_slug: "{category_slug}"
+surface_type: "{periodic_weave|anodized_metal|transparent_polycarbonate|smooth_matte}"
+periodic_texture: true   # Set false for non-periodic smooth metal, glass, transparent acrylic/PC, or leather
+preserve_interior_highlights: false  # Set true on high-specular chrome or clear transparent products over white_bg
+preserve_specular_highlights: false  # Set true when recoloring metallic/glossy surfaces to keep L*>=88 glints neutral
+physical_width_mm: null   # Optional; dimensionless FFT column count on master ROI is primary lock when periodic_texture=true
+
+rois:
+  backplate:
+    description: "{primary_panel_or_housing}"
+    enforce_fft_columns: true  # Ignored / set false when top-level periodic_texture is false
+    enforce_delta_e00: true
+  frame:
+    description: "{perimeter_bumper_or_housing}"
+    enforce_fft_columns: false
+    enforce_delta_e00: true
+  bezel:
+    description: "{raised_ring_or_trim}"
+    enforce_fft_columns: false
+    enforce_delta_e00: true
+
+source_role_rules:
+  exterior_forbids_roles: ["liner"]
+  non_macro_prompt_forbids_roles: ["macro_5x"]
+  max_prompt_sources_per_shot: 5

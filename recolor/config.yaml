@@ -1,0 +1,58 @@
+# Product Precision Recolor — Default Configuration (v2.0.0)
+version: "2.0.0"
+
+archive:
+  backup_dir_name: "备份"
+  draft_dir_name: "草稿"
+  proof_dir_name: "清样与质检"
+  handoff_dir_name: "PS交接"
+
+exit_codes:
+  ok: 0
+  gate_block: 1
+  invalid_input: 2
+  hold: 3
+
+gates:
+  # 仅 E1 已校准阻断阈值（源自半透明单色材质实测）；新引擎未校准指标一律 report-only
+  e1_outside_mean_max: 2.0
+  e1_outside_worst_warn: 25.0
+  e1_chroma_de_ab_max: 8.0
+  e1_seam_hard_edges_max: 30
+  e1_backplate_uneven_pct_max: 3.0
+
+  # 通用工作流与止损门禁
+  max_effective_rounds_per_issue: 2
+  require_pilot_approval_before_batch: true
+  block_draft_signoff_and_export: true
+  block_overwrite_external_psd: true
+
+  # 未校准的辅助观测指标（仅报告与告警，不自动阻断，待黄金集正反样本校准）
+  report_only:
+    delta_e00_warn: 4.0
+    lightness_diff_warn: 10.0
+    laplacian_ratio_warn: 0.65
+    same_sku_l_spread_warn: 6.0
+    text_contrast_min_l_diff: 28.0
+
+  # 同色文字确定性提亮规则（目标色太深/与背景明度差不足时触发）
+  text_contrast:
+    min_delta_l: 28.0
+    target_light_l_dark_bg: 78.0
+    target_dark_l_light_bg: 28.0
+    chroma_scale_on_lift: 0.45
+
+  # PSD 回读校验
+  psd:
+    sips_readback_max_diff: 2.0
+    layers:
+      - "Original_Locked"
+      - "Recolor_Result"
+      - "Mask_Product"
+      - "Mask_Text"
+      - "Diff_Heatmap"
+
+proof:
+  zoom_factor: 2
+  contact_sheet_cols: 4
+  contact_sheet_thumb_px: 360

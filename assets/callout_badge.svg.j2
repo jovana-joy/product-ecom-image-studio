@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="{{ width }}" height="{{ height }}" viewBox="0 0 {{ width }} {{ height }}">
+{% for item in elements %}
+  {% if item.kind == "badge" %}
+  <rect x="{{ item.x }}" y="{{ item.y }}" width="{{ item.w }}" height="{{ item.h }}" rx="{{ item.rx | default(16) }}" fill="{{ item.bg | default('#111827') }}" fill-opacity="{{ item.bg_opacity | default(0.88) }}"/>
+  <text x="{{ item.x + (item.w // 2) }}" y="{{ item.text_y }}" text-anchor="middle" font-family="Noto Sans, Noto Sans CJK SC, Noto Sans SC" font-weight="{{ item.weight | default('bold') }}" font-size="{{ item.font_size | default(36) }}" fill="{{ item.color | default('#FFFFFF') }}">{{ item.text }}</text>
+  {% elif item.kind == "headline" %}
+  <text x="{{ item.x }}" y="{{ item.y }}" text-anchor="{{ item.anchor | default('start') }}" font-family="Noto Sans, Noto Sans CJK SC, Noto Sans SC" font-weight="{{ item.weight | default('bold') }}" font-size="{{ item.font_size | default(56) }}" fill="{{ item.color | default('#111827') }}">{{ item.text }}</text>
+  {% elif item.kind == "callout_line" %}
+  <line x1="{{ item.x1 }}" y1="{{ item.y1 }}" x2="{{ item.x2 }}" y2="{{ item.y2 }}" stroke="{{ item.stroke | default('#111827') }}" stroke-width="{{ item.stroke_width | default(3) }}"/>
+  <circle cx="{{ item.x2 }}" cy="{{ item.y2 }}" r="{{ item.dot_r | default(6) }}" fill="{{ item.stroke | default('#111827') }}"/>
+  {% endif %}
+{% endfor %}
+</svg>

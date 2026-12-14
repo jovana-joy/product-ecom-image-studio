@@ -1,0 +1,112 @@
+# 声明式分诊矩阵（材质 × 遮挡 × 视角 → 引擎与准入边界）
+# status: verified（可进生产） | draft（强隔离，仅 --experimental，产物进草稿/，禁签核禁导出） | unsupported（直接 HOLD 导 PSD）
+version: "2.0.0"
+
+banned_actions:
+  - id: "BAN-01"
+    name: "inner_shell_patch_stitching"
+    description: "严禁在同一产品壳体内部用矩形框、多边形或纹理能量硬阈值切块分别改色再拼回（必出镜框下沿切痕、黑边或漏原色）"
+  - id: "BAN-02"
+    name: "ai_full_image_direct_delivery"
+    description: "严禁将通用 AI 整图直出直接作为多色交织织物最终成品交付（会压缩微观三色错落纱线为均质网格）"
+  - id: "BAN-03"
+    name: "downscaled_blurred_rotated_texture_paste"
+    description: "严禁将高分实拍布面做大倍率缩图加高斯预滤波再斜向旋转贴入（必致布面发糊发脏）"
+  - id: "BAN-04"
+    name: "register_patch_on_product_mask"
+    description: "严禁使用 register_patch.py 修改产品主体蒙版内像素（仅允许用于产品外局部非核心瑕疵修补）"
+  - id: "BAN-05"
+    name: "lens_circle_punch_exclude"
+    description: "严禁用圆圈坐标硬挖镜头（仅闪光灯允许加入 exclude；镜头靠暗像素软避让）"
+
+routes:
+  - id: "E1"
+    module: "engines.e1_solid_translucent"
+    title: "单色半透明 TPU / 磨砂背板 / 空壳 / 倒影（封装原 recolor_fine）"
+    status: "verified"
+    evidence: "单色半透明/磨砂保护壳多色改色实测验证"
+    match:
+      materials: ["solid_tpu", "frosted_translucent", "solid_matte", "empty_shell"]
+      occlusions: ["none", "simple"]
+      views: ["front_back", "angled", "multi_stack", "macro", "scene"]
+    requires_ai_candidate: false
+    calibrated_gates: ["outside_mean", "chroma_de_ab", "seam_hard_edges", "backplate_uniform"]
+    constraints:
+      - "四条硬规矩仅适用于本引擎，不得强制套用到多色织物或镜面金属"
+      - "暗像素保护 <70 软避让镜头，--exclude 只允许用于闪光灯"
+
+  - id: "E2"
+    module: "engines.e2_continuous_lab_ocr"
+    title: "多色织物纯微距 / 单材质特写：原生像素三色 Lab 连续映射 + OCR 锁字"
+    status: "verified"
+    evidence: "周期编织微距与局部特写换色实测验证"
+    match:
+      materials: ["woven_fabric", "multitone_weave"]
+      occlusions: ["none"]
+      views: ["macro", "closeup_single_material"]
+    requires_ai_candidate: false
+    calibrated_gates: ["outside_mean"]
+    constraints:
+      - "必须同时满足：纯微距或单材质特写 + 无同色人手贴边"
+      - "严禁在壳体内部切块拼贴，每根纱线位置 100% 沿用原图"
+
+  - id: "E3"
+    module: "engines.e3_planar_texture_patch"
+    title: "规整单机织物：实拍布面整片连续贴入 + 平滑圆角镜框槽 + 线性光影还原"
+    status: "verified"
+    evidence: "无手部遮挡规整单机编织材质换色实测验证"
+    match:
+      materials: ["woven_fabric", "multitone_weave"]
+      occlusions: ["none"]
+      views: ["planar_single_unit"]
+    requires_ai_candidate: false
+    requires_real_texture: true
+    texture_replacement: true
+    calibrated_gates: ["outside_mean"]
+    constraints:
+      - "仅限无手指压边、视角规整的单机图；输出独立标记为 texture_replacement"
+      - "严禁大倍率缩图加高斯预滤波后斜向旋转贴入"
+
+  - id: "E4"
+    module: "engines.e4_guided_freq_sep"
+    title: "单色/渐变材质复杂遮挡：零蒙版引导滤波高低频分离（纯 numpy O(N) 实现）"
+    status: "verified"
+    evidence: "复杂人手/配件遮挡边缘贴合实测验证（限于单色/渐变材质）"
+    match:
+      materials: ["solid_matte", "fine_leather", "brushed_metal", "solid_tpu", "gradient_shell"]
+      occlusions: ["complex_hand", "accessory_overlap"]
+      views: ["handheld", "scene", "front_back", "angled"]
+    requires_ai_candidate: true
+    calibrated_gates: ["outside_mean"]
+    constraints:
+      - "AI 整图改色候选仅提供低频底色场，高频细节 100% 来自原图 2048"
+      - "调用外部 AI 生图产生额外费用时必须先经用户确认，并走网络熔断"
+
+  - id: "E5"
+    module: "engines.e5_multitone_guided_draft"
+    title: "多色交织织物整机 + 复杂人手遮挡：引导滤波 + 三色纱线聚类一对一映射"
+    status: "draft"
+    evidence: "待验证（draft）：尚未实测过关，隔离运行"
+    match:
+      materials: ["woven_fabric", "multitone_weave"]
+      occlusions: ["complex_hand", "accessory_overlap"]
+      views: ["handheld", "scene", "front_back", "angled"]
+    requires_ai_candidate: true
+    calibrated_gates: []
+    constraints:
+      - "draft 路线：路由绝不自动选中，必须显式 --experimental"
+      - "产物只进 草稿/，signoff/approve 与 export 直接 exit 1 拦截"
+
+  - id: "UNSUPPORTED_SPECULAR_METAL"
+    module: null
+    title: "高反光 / 镜面电镀金属"
+    status: "unsupported"
+    evidence: "现有实测证据不足以证明可分离底色与环境反射，直接 HOLD 导 PSD 人工收口"
+    match:
+      materials: ["specular_metal", "mirror_chrome"]
+      occlusions: ["none", "simple", "complex_hand", "accessory_overlap"]
+      views: ["front_back", "angled", "handheld", "scene", "macro", "planar_single_unit", "multi_stack"]
+    requires_ai_candidate: false
+    calibrated_gates: []
+    constraints:
+      - "直接返回 exit 3 (HOLD)，不盲改，导出 5 层 RLE PSD 交 Photoshop 人工收口"

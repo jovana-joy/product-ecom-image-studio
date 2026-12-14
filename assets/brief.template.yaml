@@ -1,0 +1,40 @@
+# Abstract Product E-Commerce Listing Brief Template
+product_facts:
+  product_category: "{category_slug}"
+  colorways:
+    - "{colorway_primary}"
+    - "{colorway_secondary}"
+  structural_invariants:
+    - "{hardware_cutout_or_button_layout}"
+    - "{seam_or_bezel_topology}"
+  opaque_or_material_rules:
+    - "{surface_opacity_and_interior_isolation_rule}"
+
+sources:
+  - source_id: "src_primary_back"
+    path: "raw/primary_back.png"
+    colorway: "{colorway_primary}"
+    role: "back"
+  - source_id: "src_primary_macro"
+    path: "raw/primary_macro_5x.png"
+    colorway: "{colorway_primary}"
+    role: "macro_5x"
+
+shots:
+  - shot_id: "hero_01"
+    shot_type: "white_bg"
+    angle: "back_fronto"
+    colorway: "{colorway_primary}"
+    width: 2048
+    height: 2048
+    similarity_plan:
+      keep: "{camera_elevation_and_dual_unit_rhythm}"
+      replace: "{competitor_product_body_with_real_cutout}"
+      adapt: "{shadow_weight_and_spacing_to_real_aspect_ratio}"
+      immutable: "{exact_hardware_ports_colorway_and_weave_columns}"
+    reference_policy:
+      borrow:
+        - "{layout_proportion_and_lighting_hierarchy}"
+      forbid:
+        - "{competitor_surface_pattern_brand_mark_or_cutout_shape}"
+    locked_copy: []

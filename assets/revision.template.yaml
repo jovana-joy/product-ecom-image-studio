@@ -1,0 +1,21 @@
+# Client or QA Revision Request Template (Mode A / B / C)
+shot_id: "{shot_id}"
+# A = L4 vector copy/callout edit only (L1..L3 locked pixel-for-pixel)
+# B = Local material/edge adjustment strictly inside v1_contour-approved mask + feather
+# C = New scene/angle version requiring fresh base registration & fresh V2 hardware signoff
+mode: "A"
+reason: "{concise_client_feedback_summary}"
+edit_mask_path: ""
+card_overrides:
+  locked_copy:
+    - "{updated_copy_line}"
+  l4_elements:
+    - kind: "badge"
+      x: 1240
+      y: 120
+      w: 680
+      h: 96
+      rx: 18
+      text_y: 182
+      font_size: 40
+      text: "{updated_copy_line}"

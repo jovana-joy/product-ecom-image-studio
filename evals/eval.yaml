@@ -1,0 +1,33 @@
+# skill-up 评测配置版本，固定为 v1alpha1
+schema_version: v1alpha1
+
+environment:
+  # 本地无容器确定性运行环境（中间缓存写入 /tmp 隔离区）
+  # 可选值：none | opensandbox | docker
+  type: none
+
+skills:
+  # 安装当前待测技能包到评测引擎
+  - source: local_path
+    path: .
+
+engine:
+  # 默认使用本机已登录的 Claude Code 引擎（可通过 --engine codex 切换）
+  # 可选值：claude_code | codex | qodercli | qwen_code
+  name: claude_code
+
+cases:
+  # 包内通用抽象评测用例列表（路径相对于 Skill 根目录）
+  files:
+    - evals/cases/gate-matrix-bidirectional.yaml
+    - evals/cases/mode-a-copy-isolation.yaml
+    - evals/cases/heterogeneous-metal-transparent.yaml
+  defaults:
+    timeout_seconds: 240
+    max_turns: 8
+    expect:
+      exit_code: 0
+
+report:
+  # 生成机器可读 JSON 与可视化 HTML 评测报告
+  formats: [json, html]

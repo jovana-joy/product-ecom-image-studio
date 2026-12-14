@@ -1,0 +1,53 @@
+# Product E-Commerce Image Studio — Default Configuration (v1.0.3)
+# Thresholds, renderer version, script hashes, and bundled font SHA-256 digests are hashed into gate_config_sha256.
+version: "1.0.3"
+mode: "author"           # author | client
+lang: "auto"             # auto | zh | en | ja | de | es
+gen_backend: "builtin"   # builtin | api
+
+spec:
+  default_width: 2048
+  default_height: 2048
+  white_bg_border_px: 12
+  white_bg_corner_px: 24
+  white_bg_rgb: [255, 255, 255]
+
+archive:
+  backup_dir_name: "备份"
+  process_dir_name: "过程图"
+  process_subfolders:
+    ai_plates: "01_AI生图底板"
+    revision_rounds: "02_轮次过程稿"
+
+gates:
+  g1_pre_master_max_gen: 1
+  g2_max_prompt_sources: 5
+  g4_delta_e00_mean_max: 2.0
+  g4_delta_e00_p95_max: 4.0
+  g4_fft_columns_tol: 0
+  g6_default_feather_px: 2.0
+  g6_max_feather_px: 12.0
+  g6_max_revise_rounds_per_issue: 2
+  g6_require_redline_before_nontext: true
+  require_manual_4_signoffs: false
+  g7_max_retries: 1
+  l3_min_pitch_px: 3.0
+  v2_laplacian_ratio_min: 0.60
+  v2_synth_min_mask_overlap: 0.25
+  contact_sheet_default_cols: 4
+  contact_sheet_thumb_px: 360
+  contact_sheet_same_sku_l_spread_warn: 6.0
+
+renderer:
+  engine: "resvg-py"
+  pinned_version: "0.5.0"
+  fonts:
+    regular:
+      path: "assets/fonts/NotoSans-Regular.ttf"
+      sha256: "f5f552c8c5edb61fe6efb824baf4d4de47b1a8689ab4925ff43f7bd6a4ebece5"
+    bold:
+      path: "assets/fonts/NotoSans-Bold.ttf"
+      sha256: "3a08a47daa00cade516425c15c57615aef2fd418ec9811a7b9f465088f92cc05"
+    cjk_regular:
+      path: "assets/fonts/NotoSansCJKsc-Regular.otf"
+      sha256: "2c76254f6fc379fddfce0a7e84fb5385bb135d3e399294f6eeb6680d0365b74b"

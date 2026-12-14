@@ -1,0 +1,10 @@
+{
+  "synced_at": "2026-12-06",
+  "files": {
+    "color_lab.py": {
+      "source_skill": "product-ecom-image-studio@1.0.3",
+      "source_relpath": "scripts/color_lab.py",
+      "sha256": "528bf07a7bc8f2de85524eb30a3ecb8391957e30625ae159e3235411ab31ed4d"
+    }
+  }
+}

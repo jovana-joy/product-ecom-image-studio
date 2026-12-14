@@ -1,0 +1,48 @@
+# Per-Shot Deterministic Composition Card Template
+shot_id: "{shot_id}"
+shot_type: "white_bg"               # white_bg | transparent_bg | macro | scene | aplus
+angle: "back_fronto"                # back_fronto | side_left | side_right | bottom | top | oblique_left | oblique_right | existing_plate
+colorway: "{colorway_id}"
+exterior_shot: true
+is_fronto_parallel_derived: false
+width: 2048
+height: 2048
+
+source_ids:
+  - "{primary_product_source_id}"
+  - "{macro_source_id}"
+prompt_source_ids:
+  - "{primary_product_source_id}"
+
+product_source_id: "{primary_product_source_id}"
+macro_source_id: "{macro_source_id}"
+hardware_raw_source_id: "{primary_product_source_id}"
+
+material_polygon:
+  - [400, 260]
+  - [1100, 260]
+  - [1100, 1820]
+  - [400, 1820]
+material_exclude_polygons: []
+
+hardware_bbox: [420, 280, 920, 620]
+slice_bbox: [500, 800, 680, 980]
+
+locked_copy:
+  - "{headline_text}"
+l4_elements:
+  - kind: "badge"
+    x: 1240
+    y: 120
+    w: 680
+    h: 96
+    rx: 18
+    text_y: 182
+    font_size: 40
+    text: "{headline_text}"
+
+reference_policy:
+  borrow:
+    - "{composition_balance}"
+  forbid:
+    - "{competitor_geometry_or_logo}"

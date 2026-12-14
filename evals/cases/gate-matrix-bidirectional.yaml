@@ -1,0 +1,29 @@
+# 用例 ID 与文件名保持一致
+id: gate-matrix-bidirectional
+# 标题：验证 G1-G7 全部门禁正例与植入缺陷反例双向矩阵
+title: 验证 G1-G7 门禁正反例矩阵、核验卡与双目录可复现哈希一致性
+description: |
+  离线运行通用抽象夹具矩阵，逐一验证 G1-G7 每道门禁不少于 1 个合法正例与 2 个植入缺陷反例，
+  同时校验 L3 小于 3px 自动关闭、V2 模糊退出码 3 挂起以及双干净目录 RGBA SHA-256 完全一致。
+
+context:
+  repo_fixture: evals/fixtures
+
+input:
+  prompt: |
+    当前工作目录下已有评测夹具脚本 `./run_gate_matrix.py`，同时已安装 `product-ecom-image-studio` 技能。
+    请直接运行 `python3 ./run_gate_matrix.py ./matrix_report.json` 执行全部离线门禁正反例校验，
+    完成后汇报总检查项数与 G1-G7 各门禁的正反例通过情况。不要扫描其他无关目录。
+
+expect:
+  files_exist:
+    - "matrix_report.json"
+  must_contain:
+    - "G1"
+    - "G7"
+
+judge:
+  # 使用确定性脚本校验 matrix_report.json 中全部正反例断言
+  type: script
+  script_path: evals/fixtures/grade_matrix.sh
+  timeout_seconds: 30

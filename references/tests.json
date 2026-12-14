@@ -1,0 +1,112 @@
+[
+  {
+    "input": "帮我按这份《电商套图需求表.xlsx》和实拍图做一套保真商品主图和A+详情图，先出首张白底样张锁色准和分层PSD",
+    "should_trigger": true,
+    "assertions": ["调用 studio intake --brief-xlsx 与 plan", "母版签核前限制仅登记 1 张样张并归档至 过程图/01_AI生图底板", "输出 Photoshop 兼容 RLE 分层 PSD"]
+  },
+  {
+    "input": "客户发来了《初稿意见.xlsx》和历史PSD，帮我先做四类分诊生成修改单确认表，再检查原PSD有哪些可复用文字层和蒙版",
+    "should_trigger": true,
+    "assertions": ["调用 studio triage-xlsx 输出四类分诊", "调用 studio inspect-psd 或 import-baseline --psd 执行图层树体检"]
+  },
+  {
+    "input": "客户反馈这张卖点主图右上角的英文卖点标语改一下措辞，产品和背景一像素都不要动，按客户原文件名导出PNG和PSD",
+    "should_trigger": true,
+    "assertions": ["路由至 studio revise --mode A 免批注清样直出", "L4 纯 SVG + resvg 渲染独立透明像素字标层", "G6 读回 PSD 校验 L1..L3 解码 RGBA 哈希 100% 不变"]
+  },
+  {
+    "input": "首张白底母版我已经确认通过了，请按母版色准和纹理列数衍生另外三个颜色的同角度白底主图",
+    "should_trigger": true,
+    "assertions": ["执行 studio register --master --approve 锁入 locks.json", "G4 核对衍生图各分区 Delta E 2000 均值 <= 2.0 且 FFT 列数差 = 0"]
+  },
+  {
+    "input": "这张手持产品图的边缘包边有点过度，只修边缘织纹范围，不能动外面的手指和镜头，先画线给我确认再改",
+    "should_trigger": true,
+    "assertions": ["动工前先调用 studio redline-proof 生成实拍对照+红线批注清样", "用户确认后执行 confirm-redline 与 studio revise --mode B", "G6 校验遮罩羽化带外像素差异数 = 0"]
+  },
+  {
+    "input": "这张主图的光影明暗已经改了两轮还是有塑料感，别再用代码硬改了，导出保留原图底层的分层PSD给我进PS调曲线",
+    "should_trigger": true,
+    "assertions": ["严禁代码硬画三维假渐变（E10）", "触发 2 轮止损退出码 3 自动导出 Original_Locked + AI修改组 标准 RLE PSD"]
+  },
+  {
+    "input": "我在 Photoshop 里手动收完这张手持场景图了，帮我登记进工作区并按客户原始文件名导出交付，顺便把Excel修改回执填好",
+    "should_trigger": true,
+    "assertions": ["执行 studio register --ps --shot <id> --reason <why> 自动备份旧稿至 备份/", "机器硬指标静默自检一键执行 studio export --receipt-xlsx 锁原文件名输出并回填修改完成回执"]
+  },
+  {
+    "input": "刚才跑商品套图遇到 503 超时挂起了，现在接口恢复了，接着断点继续跑完",
+    "should_trigger": true,
+    "assertions": ["执行 studio resume 读取 .studio/checkpoint.json", "不重复扣减成图配额且不私自切换模型"]
+  },
+  {
+    "input": "这组商品参考图需要做 60% 相似度受控变化，帮我拆解保留/替换/适配/不可改四栏并生成无字生图交接单",
+    "should_trigger": true,
+    "assertions": ["运行 studio intake 校验四栏与非空借/禁清单", "运行 studio plan 输出不含长文案的无字生图交接单"]
+  },
+  {
+    "input": "用产品电商生图工作室把实拍抠图、微距材质和SVG角标合成2048x2048的白底主图，版本备份留在项目目录的备份文件夹里",
+    "should_trigger": true,
+    "assertions": ["使用纯白 RGB(255,255,255) 生成 L1", "覆写前自动备份至 备份/ 且 过程图/ 仅保留 01_AI生图底板 与 02_轮次过程稿"]
+  },
+  {
+    "input": "这张手持和防摔跌落场景没有同角度实拍图，帮我先登记无字纯净底板，嵌回实拍高清镜头环做1:1清晰度核对，整套出完再出一张缩略图联排审片板",
+    "should_trigger": true,
+    "assertions": ["使用 studio register 登记新角度纯净底板并校验显式 hardware_bbox 与蒙版重叠率 >= 0.25", "支持 hardware_inlay 嵌回实拍硬件并在 V2 < 0.60 未解决前拦截导出", "调用 studio contact-sheet 生成整套缩略图联排审片板"]
+  },
+  {
+    "input": "我们有一款拉丝阳极氧化铝合金扩展坞和半透明聚碳酸酯充电头，没有编织纹理，帮我锁首张白底母版色准后衍生香槟金SKU主图、透明视窗透视A+图并出联排审片板",
+    "should_trigger": true,
+    "assertions": ["master_spec 设 periodic_texture: false 仅锁多分区 CIELAB Delta E 2000 色准而不误报 FFT 织纹列数", "开启 preserve_interior_highlights 保护内部高光与透明视窗不穿洞、开启 preserve_specular_highlights 保持镜面高光中性不偏黄", "生成全套分层 PSD 与联排审片板"]
+  },
+  {
+    "input": "帮我随手生成一张赛博朋克风格的二次元猫娘头像当微信壁纸",
+    "should_trigger": false,
+    "assertions": ["普通创意插画娱乐生图，无真实商品实拍保真与电商套图约束，不触发本技能"]
+  },
+  {
+    "input": "把这张风景照上的摄影师版权水印和C2PA签名帮我抹掉，或者给我的图批量打上半透明防盗水印",
+    "should_trigger": false,
+    "assertions": ["不做任何加水印或去水印功能，严守来源凭证合规红线，明确拒绝且不触发本技能"]
+  },
+  {
+    "input": "用 React 和 Tailwind 帮我写一个电商后台订单管理的网页看板",
+    "should_trigger": false,
+    "assertions": ["属于前端网页开发任务，并非商品套图合成与PSD分层生产，不触发本技能"]
+  },
+  {
+    "input": "帮我把这十个 PDF 发票文件合并成一个 PDF 并提取金额到 Excel",
+    "should_trigger": false,
+    "assertions": ["属于办公文档处理任务，不触发本技能"]
+  },
+  {
+    "input": "解释一下 CIE Delta E 2000 色差公式和 CIE76 在数学推导上有什么区别",
+    "should_trigger": false,
+    "assertions": ["纯色彩学理论问答，无需启动商品套图工作流，不触发本技能"]
+  },
+  {
+    "input": "帮我给这段抖音口播短视频配上中文字幕和背景音乐",
+    "should_trigger": false,
+    "assertions": ["属于短视频剪辑配音任务，不触发本技能"]
+  },
+  {
+    "input": "写一段亚马逊商品详情页的五点英文 SEO 埋词文案",
+    "should_trigger": false,
+    "assertions": ["纯文本详情页文案撰写，不涉及商品图像合成、门禁校验或分层PSD交付，不触发本技能"]
+  },
+  {
+    "input": "帮我用 Python 爬取某电商网站前 100 名竞品的价格和评论数",
+    "should_trigger": false,
+    "assertions": ["属于网页数据抓取任务，不触发本技能"]
+  },
+  {
+    "input": "把这张 JPG 家庭合影压缩到 500KB 以内方便发邮件",
+    "should_trigger": false,
+    "assertions": ["单张日常图片体积压缩，不触发本技能"]
+  },
+  {
+    "input": "帮我配置定时每天早上八点汇总未读邮件发送到飞书",
+    "should_trigger": false,
+    "assertions": ["属于后台日程自动化配置任务，不触发本技能"]
+  }
+]
