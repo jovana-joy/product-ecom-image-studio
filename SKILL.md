@@ -92,5 +92,18 @@ metadata:
 
 ## 安装与更新
 
-- **安装**：将本仓库放入宿主 Skills 目录（如 `~/.agents/skills/product-ecom-image-studio`）并安装 `requirements.txt`。
-- **更新**：用户说「更新 `product-ecom-image-studio`」时，在已安装的仓库目录执行 `git pull --ff-only` 拉取最新版本，再运行 `python3 scripts/studio.py doctor` 与 `python3 recolor/scripts/recolor.py doctor` 复验环境即可。
+- **安装**：将本仓库克隆到宿主 Skills 目录（如 `~/.agents/skills/product-ecom-image-studio`），在独立虚拟环境中安装依赖并自检：
+  ```bash
+  git clone https://github.com/w20172084-bit/product-ecom-image-studio.git ~/.agents/skills/product-ecom-image-studio
+  python3 -m venv ~/.local/share/product-ecom-image-studio/venv
+  ~/.local/share/product-ecom-image-studio/venv/bin/pip install -r ~/.agents/skills/product-ecom-image-studio/requirements.txt
+  ~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/scripts/studio.py doctor
+  ~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/recolor/scripts/recolor.py doctor
+  ```
+- **更新**：用户说「更新 `product-ecom-image-studio`」时，在已安装的仓库目录先拉取最新版本，再同步依赖并复验双引擎：
+  ```bash
+  git -C ~/.agents/skills/product-ecom-image-studio pull --ff-only
+  ~/.local/share/product-ecom-image-studio/venv/bin/pip install -r ~/.agents/skills/product-ecom-image-studio/requirements.txt
+  ~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/scripts/studio.py doctor
+  ~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/recolor/scripts/recolor.py doctor
+  ```

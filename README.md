@@ -22,7 +22,27 @@
   > 帮我装上 `product-ecom-image-studio`
 - **更新**：以后发布新版本，对你的 AI 说一句：
   > 更新 `product-ecom-image-studio`
-  即可自动拉取最新版。
+  即可自动拉取最新版并同步依赖。
+
+<details>
+<summary>手动安装 / 更新命令（独立虚拟环境）</summary>
+
+```bash
+# 安装
+git clone https://github.com/w20172084-bit/product-ecom-image-studio.git ~/.agents/skills/product-ecom-image-studio
+python3 -m venv ~/.local/share/product-ecom-image-studio/venv
+~/.local/share/product-ecom-image-studio/venv/bin/pip install -r ~/.agents/skills/product-ecom-image-studio/requirements.txt
+~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/scripts/studio.py doctor
+~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/recolor/scripts/recolor.py doctor
+
+# 更新
+git -C ~/.agents/skills/product-ecom-image-studio pull --ff-only
+~/.local/share/product-ecom-image-studio/venv/bin/pip install -r ~/.agents/skills/product-ecom-image-studio/requirements.txt
+~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/scripts/studio.py doctor
+~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/recolor/scripts/recolor.py doctor
+```
+
+</details>
 
 ---
 

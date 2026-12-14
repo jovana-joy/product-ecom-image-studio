@@ -346,8 +346,7 @@ def main() -> int:
         )
         c_es, r_es = run_cli("render", "--workspace", str(ws), "--shot", "s_empty_stroke")
         tr_es = r_es.get("text_recolor", {})
-        venv_py = Path.home() / ".local" / "share" / "product-ecom-image-studio" / "venv" / "bin" / "python3"
-        py_bin = str(venv_py) if venv_py.exists() else sys.executable
+        py_bin = sys.executable
         empty_probe = subprocess.run(
             [
                 py_bin, "-c",
