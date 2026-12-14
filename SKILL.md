@@ -94,7 +94,7 @@ metadata:
 
 - **安装**：将本仓库克隆到宿主 Skills 目录（如 `~/.agents/skills/product-ecom-image-studio`），在独立虚拟环境中安装依赖并自检：
   ```bash
-  git clone https://github.com/w20172084-bit/product-ecom-image-studio.git ~/.agents/skills/product-ecom-image-studio
+  git clone https://github.com/jovana-joy/product-ecom-image-studio.git ~/.agents/skills/product-ecom-image-studio
   python3 -m venv ~/.local/share/product-ecom-image-studio/venv
   ~/.local/share/product-ecom-image-studio/venv/bin/pip install -r ~/.agents/skills/product-ecom-image-studio/requirements.txt
   ~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/scripts/studio.py doctor

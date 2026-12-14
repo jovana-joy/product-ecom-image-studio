@@ -10,9 +10,9 @@
 
 ## 3 个使用场景
 
-- **新单**：上传实拍 + 需求表 → 先出 1 张样张确认 → 批量出整套主图和 A+，按客户原文件名打包。
-- **返修**：上传客户标注图 → 先出红线批注清样确认 → 只动红线内，其余像素锁死不动。
-- **改色**：基于蒙版锁定首张目标色准（CIELAB）→ 同步衍生整套，保留原纹理与未改区域。*(注：内置 `recolor` 引擎支持多材质分诊；核心换色跨平台，文字 OCR 锁字需 macOS。)*
+- **新单**：上传实拍 + 需求表 → 先出 1 张样张确认 → 批量出整套主图和 A+，按原文件名打包。
+- **返修**：上传标注图 → 先出红线批注清样确认 → 只动红线内，其余像素锁死不动。
+- **改色**：基于蒙版锁定首张目标色准（CIELAB）→ 同步衍生整套，保留原纹理与未改区域。
 
 ---
 
@@ -29,7 +29,7 @@
 
 ```bash
 # 安装
-git clone https://github.com/w20172084-bit/product-ecom-image-studio.git ~/.agents/skills/product-ecom-image-studio
+git clone https://github.com/jovana-joy/product-ecom-image-studio.git ~/.agents/skills/product-ecom-image-studio
 python3 -m venv ~/.local/share/product-ecom-image-studio/venv
 ~/.local/share/product-ecom-image-studio/venv/bin/pip install -r ~/.agents/skills/product-ecom-image-studio/requirements.txt
 ~/.local/share/product-ecom-image-studio/venv/bin/python ~/.agents/skills/product-ecom-image-studio/scripts/studio.py doctor
